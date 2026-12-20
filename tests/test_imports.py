@@ -131,6 +131,13 @@ class TestIncludes:
         t = test_env.from_string('{% include "header" without context %}')
         assert t.render(foo=42) == "[|23]"
 
+    def test_include_without_context_in_macro(self, test_env):
+        t = test_env.from_string(
+            '{% macro m() %}{% include "header" without context %}{% endmacro %}'
+            "{{ m() }}"
+        )
+        assert t.render(foo=42) == "[|23]"
+
     def test_choice_includes(self, test_env):
         t = test_env.from_string('{% include ["missing", "header"] %}')
         assert t.render(foo=42) == "[42|23]"

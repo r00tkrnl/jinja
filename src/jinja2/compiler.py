@@ -1085,6 +1085,9 @@ class CodeGenerator(NodeVisitor):
                 "._body_stream:"
             )
             loop_body()
+        elif frame.buffer is not None:
+            self.writeline("for event in template._get_default_module()._body_stream:")
+            loop_body()
         else:
             self.writeline("yield from template._get_default_module()._body_stream")
 
